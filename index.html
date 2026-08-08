@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ADM Uriel | Crane Store</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  font-family:Arial,Segoe UI,sans-serif;
+}
+
+body{
+  background:#000;
+  color:#fff;
+  min-height:100vh;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:
+    radial-gradient(circle at 15% 20%,rgba(130,0,255,.12),transparent 30%),
+    radial-gradient(circle at 85% 70%,rgba(190,0,255,.10),transparent 30%),
+    #000;
+}
+
+/* =========================
+   LOGOTIPO CONSTANTE
+========================= */
+
+header{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:rgba(5,5,5,.97);
+  border-bottom:1px solid #8b2cff;
+  padding:15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  backdrop-filter:blur(10px);
+}
+
+.logo{
+  font-size:18px;
+  font-weight:900;
+  color:#fff;
+  text-shadow:0 0 12px #8b2cff;
+}
+
+.logo span{
+  color:#a855f7;
+}
+
+.cart{
+  background:#11001d;
+  border:1px solid #8b2cff;
+  color:#fff;
+  padding:10px 14px;
+  border-radius:10px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+  text-align:center;
+  padding:40px 20px 25px;
+}
+
+.hero h1{
+  font-size:32px;
+  margin-bottom:10px;
+}
+
+.hero h1 span{
+  color:#a855f7;
+}
+
+.hero p{
+  color:#aaa;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container{
+  width:94%;
+  max-width:900px;
+  margin:auto;
+  padding-bottom:50px;
+}
+
+.section-title{
+  margin:25px 0 15px;
+  font-size:21px;
+}
+
+/* =========================
+   JOGOS
+========================= */
+
+.games{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+
+.game-card{
+  background:#080808;
+  border:1px solid #292929;
+  border-radius:15px;
+  padding:20px 10px;
+  text-align:center;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.game-card:hover{
+  border-color:#a855f7;
+  transform:translateY(-3px);
+}
+
+.game-card.active{
+  border-color:#a855f7;
+  box-shadow:0 0 15px rgba(168,85,247,.25);
+}
+
+.game-icon{
+  font-size:32px;
+  margin-bottom:8px;
+}
+
+.game-card h3{
+  font-size:14px;
+}
+
+.game-card p{
+  color:#888;
+  font-size:11px;
+  margin-top:5px;
+}
+
+/* =========================
+   PRODUTOS
+========================= */
+
+.products-group{
+  display:none;
+  margin-top:20px;
+}
+
+.products-group.active{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:14px;
+}
+
+.product{
+  background:#080808;
+  border:1px solid #292929;
+  border-radius:15px;
+  padding:18px 14px;
+  text-align:center;
+  transition:.2s;
+}
+
+.product:hover{
+  border-color:#8b2cff;
+  transform:translateY(-2px);
+}
+
+.product h3{
+  font-size:15px;
+  margin-bottom:10px;
+}
+
+.price{
+  color:#c084fc;
+  font-weight:bold;
+  margin-bottom:14px;
+}
+
+.product button,
+.main-btn{
+  width:100%;
+  border:0;
+  border-radius:10px;
+  padding:12px;
+  background:#7c3aed;
+  color:#fff;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.product button:active,
+.main-btn:active,
+.cart:active{
+  transform:scale(.96);
+}
+
+/* =========================
+   PEDIDO
+========================= */
+
+.form-box{
+  background:#080808;
+  border:1px solid #292929;
+  border-radius:15px;
+  padding:20px;
+  margin-top:15px;
+}
+
+label{
+  display:block;
+  margin:13px 0 7px;
+  color:#ddd;
+  font-weight:bold;
+}
+
+input,
+select{
+  width:100%;
+  padding:13px;
+  border-radius:9px;
+  border:1px solid #333;
+  background:#050505;
+  color:#fff;
+  outline:none;
+}
+
+input:focus,
+select:focus{
+  border-color:#a855f7;
+}
+
+.payment-box{
+  margin-top:15px;
+  padding:15px;
+  border-radius:12px;
+  background:#100019;
+  border:1px solid #7c3aed;
+}
+
+.payment-number{
+  color:#c084fc;
+  font-size:22px;
+  font-weight:bold;
+  margin-top:7px;
+}
+
+.proof-info{
+  margin-top:10px;
+  padding:12px;
+  background:#111;
+  border-radius:10px;
+  color:#aaa;
+  font-size:13px;
+  line-height:1.5;
+}
+
+.order{
+  margin-top:20px;
+  padding:20px;
+  background:#030303;
+  border:1px solid #292929;
+  border-radius:15px;
+}
+
+.order-row{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  padding:9px 0;
+  border-bottom:1px solid #202020;
+}
+
+.total{
+  font-size:20px;
+  color:#c084fc;
+  font-weight:bold;
+  margin:15px 0;
+}
+
+.whatsapp{
+  background:#16c45b !important;
+  margin-top:10px;
+}
+
+.empty{
+  color:#777;
+  text-align:center;
+  padding:15px;
+}
+
+footer{
+  text-align:center;
+  color:#666;
+  padding:25px;
+  border-top:1px solid #222;
+}
+
+/* =========================
+   MENSAGEM FINAL
+========================= */
+
+.success-message{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:rgba(0,0,0,.94);
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:25px;
+}
+
+.success-box{
+  width:100%;
+  max-width:420px;
+  background:#080808;
+  border:1px solid #8b2cff;
+  border-radius:20px;
+  padding:35px 25px;
+  box-shadow:0 0 30px rgba(139,44,255,.25);
+}
+
+.success-icon{
+  font-size:55px;
+  margin-bottom:15px;
+}
+
+.success-box h2{
+  color:#a855f7;
+  margin-bottom:12px;
+}
+
+.success-box p{
+  color:#aaa;
+  line-height:1.5;
+}
+
+.close-success{
+  margin-top:20px;
+  width:100%;
+  padding:12px;
+  border:0;
+  border-radius:10px;
+  background:#7c3aed;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* =========================
+   RESPONSIVO
+========================= */
+
+@media(max-width:600px){
+
+  header{
+    padding:12px;
+  }
+
+  .logo{
+    font-size:15px;
+  }
+
+  .cart{
+    padding:9px 11px;
+  }
+
+  .games{
+    grid-template-columns:1fr;
+  }
+
+  .game-card{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    text-align:left;
+  }
+
+  .game-icon{
+    margin:0;
+  }
+
+  .products-group.active{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .hero h1{
+    font-size:27px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     LOGOTIPO CONSTANTE
+========================= -->
+
+<header>
+
+  <div class="logo">
+    ◈ <span>CRANE STORE</span>
+  </div>
+
+  <button class="cart" onclick="scrollToOrder()">
+    🛒 Pedido
+    <span id="cartCount">0</span>
+  </button>
+
+</header>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero">
+
+  <h1>
+    ADM Uriel |
+    <span>Crane Store</span>
+  </h1>
+
+  <p>
+    Escolha o jogo e os produtos que deseja
+  </p>
+
+</section>
+
+
+<main class="container">
+
+<!-- =========================
+     JOGOS
+========================= -->
+
+<h2 class="section-title">
+  🎮 Escolha o jogo
+</h2>
+
+<div class="games">
+
+  <div class="game-card active"
+       onclick="selectGame('ff',this)">
+
+    <div class="game-icon">🔥</div>
+
+    <div>
+      <h3>FREE FIRE</h3>
+      <p>Dimas e Passes</p>
+    </div>
+
+  </div>
+
+
+  <div class="game-card"
+       onclick="selectGame('cod',this)">
+
+    <div class="game-icon">🎖️</div>
+
+    <div>
+      <h3>CALL OF DUTY MOBILE</h3>
+      <p>CP e Battle Pass</p>
+    </div>
+
+  </div>
+
+
+  <div class="game-card"
+       onclick="selectGame('bs',this)">
+
+    <div class="game-icon">🩸</div>
+
+    <div>
+      <h3>BLOOD STRIKE</h3>
+      <p>Ouro e Passes</p>
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- =========================
+     FREE FIRE
+========================= -->
+
+<div id="ff" class="products-group active">
+
+  <div class="product">
+    <h3>💎 65+13 Dimas</h3>
+    <div class="price">1.000 Kz</div>
+    <button onclick="addProduct('FF - 65+13 Dimas',1000)">
+      Comprar
+    </button>
+  </div>
+
+  <div class="product">
+    <h3>💎 100+20 Dimas</h3>
+    <div class="price">1.400 Kz</div>
+    <button onclick="addProduct('FF - 100+20 Dimas',1400)">
+      Comprar
+    </button>
+  </div>
+
+  <div class="product">
+    <h3>💎 310+62 Dimas</h3>
+    <div class="price">3.800 Kz</div>
+    <button onclick="addProduct('FF - 310+62 Dimas',3800)">
+      Comprar
+    </button>
+  </div>
+
+  <div class="product">
+    <h3>💎 520+104 Dimas</h3>
+    <div class="price">5.800 Kz</div>
+    <button onclick="addProduct('FF - 520+104 Dimas',5800)">
+      Comprar
+    </button>
+  </div>
+
+  <div class="product">
+    <h3>💎 1060+212 Dimas</h3>
+    <div class="price">12.500 Kz</div>
+    <button onclick="addProduct('FF - 1060+212 Dimas',12500)">
+      Comprar
+    </button>
+  </div>
+
+  <div class="product">
+    <h3>💎 2180+436 Dimas</h3>
+    <div class="price">22.500 Kz</div>
+    <button onclick="addProduct('FF - 2180+436 Dimas',22500)">
+      Comprar
+    </button>
+  </div>
+
+  <div class="product">
+    <h3>🪂 Airdrop Especial</h3>
+    <div class="price">2.000 Kz</div>
+    <button onclick="addProduct('FF - Airdrop Especial',2000)">
+      Comprar
+    </button>
+  </div>
+
+  <div class="product">
+    <h3>🎫 Passe Booyah</h3>
+    <div class="price">1.700 Kz</div>
+    <button onclick="addProduct('FF - Passe Booyah',1700)">
+      Comprar
+    </button>
+  </div>
+
+  <div class="product">
+    <h3>👑 Passe Booyah Plus</h3>
+    <div class="price">8.500 Kz</div>
+    <button onclick="addProduct('FF - Passe Booyah Plus',8500)">
+      Comprar
+    </button>
+  </div>
+
+  <div class="product">
+    <h3>📋 Assinatura Econômica</h3>
+    <div class="price">700 Kz</div>
+    <button onclick="addProduct('FF - Assinatura Econômica',700)">
+      Comprar
+    </button>
+  </div>
+
+  <div class="product">
+    <h3>📅 Assinatura Semanal</h3>
+    <div class="price">3.000 Kz</div>
+    <button onclick="addProduct('FF - Assinatura Semanal',3000)">
+      Comprar
+    </button>
+  </div>
+
+  <div class="product">
+    <h3>👑 Assinatura Mensal</h3>
+    <div class="price">12.500 Kz</div>
+    <button onclick="addProduct('FF - Assinatura Mensal',12500)">
+      Comprar
+    </button>
+  </div>
+
+</div>
+
+
+<!-- =========================
+     COD
+========================= -->
+
+<div id="cod" class="products-group">
+
+  <div class="product">
+    <h3>🪙 30 CP</h3>
+    <div class="price">1.000 Kz</div>
+    <button onclick="addProduct('COD Mobile - 30 CP',1000)">
+      Comprar
+    </button>
+  </div>
+
+  <div class="product">
+    <h3>🪙 80 CP</h3>
+    <div class="price">1.950 Kz</div>
+    <button onclick="addProduct('COD Mobile - 80 CP',1950)">
+      Comprar
+    </button>
+  </div>
+
+  <div class="product">
+    <h3>🪙 420 CP</h3>
+    <div class="price">8.000 Kz</div>
+    <button onclick="addProduct('COD Mobile - 420 CP',8000)">
+      Comprar
+    </button>
+  </div>
+
+  <div class="product">
+    <h3>🪙 880 CP</h3>
+    <div class="price">15.500 Kz</div>
+    <button onclick="addProduct('COD Mobile - 880 CP',15500)">
+      Comprar
+    </button>
+  </div>
+
+  <div class="product">
+    <h3>🪙 2400 CP</h3>
+    <div class="price">33.850 Kz</div>
+    <button onclick="addProduct('COD Mobile - 2400 CP',33850)">
+      Comprar
+    </button>
+  </div>
+
+</div>
+
+
+<!-- =========================
+     BLOOD STRIKE
+========================= -->
+
+<div id="bs" class="products-group">
+
+  <div class="product">
+    <h3>🟡 50 Ouro</h3>
+    <div class="price">900 Kz</div>
+    <button onclick="addProduct('Blood Strike - 50 Ouro',900)">
+      Comprar
+    </button>
+  </div>
+
+  <div class="product">
+    <h3>🟡 105 Ouro</h3>
+    <div class="price">1.800 Kz</div>
+    <button onclick="addProduct('Blood Strike - 105 Ouro',1800)">
+      Comprar
+    </button>
+  </div>
+
+  <div class="product">
+    <h3>🟡 320 Ouro</h3>
+    <div class="price">4.000 Kz</div>
+    <button onclick="addProduct('Blood Strike - 320 Ouro',4000)">
+      Comprar
+    </button>
+  </div>
+
+  <div class="product">
+    <h3>🟡 540 Ouro</h3>
+    <div class="price">6.600 Kz</div>
+    <button onclick="addProduct('Blood Strike - 540 Ouro',6600)">
+      Comprar
+    </button>
+  </div>
+
+  <div class="product">
+    <h3>🟡 1100 Ouro</h3>
+    <div class="price">12.500 Kz</div>
+    <button onclick="addProduct('Blood Strike - 1100 Ouro',12500)">
+      Comprar
+    </button>
+  </div>
+
+</div>
+
+
+<!-- =========================
+     FINALIZAR
+========================= -->
+
+<h2 class="section-title">
+  📋 Finalizar compra
+</h2>
+
+<div class="form-box" id="orderSection">
+
+  <label>🆔 ID do jogador</label>
+
+  <input
+    id="playerId"
+    type="text"
+    inputmode="numeric"
+    placeholder="Digite o ID do jogador"
+  >
+
+
+  <label>💳 Forma de pagamento</label>
+
+  <select id="payment">
+
+    <option value="">
+      Selecione
+    </option>
+
+    <option value="PAYPAY - 957706623">
+      PAYPAY — 957706623
+    </option>
+
+  </select>
+
+
+  <div class="payment-box">
+
+    <strong>💰 FAÇA O PAGAMENTO</strong>
+
+    <p style="margin-top:8px;color:#aaa">
+      Envie o pagamento para PayPay:
+    </p>
+
+    <div class="payment-number">
+      957706623
+    </div>
+
+    <p style="margin-top:10px;color:#aaa">
+      Depois tire uma foto ou captura do comprovativo.
+    </p>
+
+  </div>
+
+
+  <div class="proof-info">
+
+    📸 <strong>COMPROVATIVO</strong><br><br>
+
+    Depois de fazer o pagamento, clique em
+    <strong>"Enviar comprovativo pelo WhatsApp"</strong>.
+
+    Você poderá anexar a imagem do comprovativo
+    diretamente na conversa do WhatsApp.
+
+  </div>
+
+
+  <div class="order">
+
+    <h3>🛒 Resumo</h3>
+
+    <div id="cartItems" class="empty">
+      Nenhum produto selecionado.
+    </div>
+
+    <div class="total">
+      Total:
+      <span id="total">0</span>
+      Kz
+    </div>
+
+    <button
+      class="main-btn whatsapp"
+      onclick="sendWhatsApp()">
+
+      🟢 ENVIAR COMPROVATIVO PELO WHATSAPP
+
+    </button>
+
+  </div>
+
+</div>
+
+</main>
+
+
+<footer>
+  © 2026 Crane Store — ADM Uriel
+</footer>
+
+
+<!-- =========================
+     MENSAGEM FINAL
+========================= -->
+
+<div class="success-message" id="successMessage">
+
+  <div class="success-box">
+
+    <div class="success-icon">
+      💜
+    </div>
+
+    <h2>
+      Compra enviada!
+    </h2>
+
+    <p>
+      Agradecemos pela sua compra.<br>
+      Volte sempre! 🙏🏿
+    </p>
+
+    <button
+      class="close-success"
+      onclick="closeSuccess()">
+
+      Continuar no site
+
+    </button>
+
+  </div>
+
+</div>
+
+
+<script>
+
+/* =========================
+   CARRINHO
+========================= */
+
+let cart = [];
+
+
+/* =========================
+   SELECIONAR JOGO
+========================= */
+
+function selectGame(game,card){
+
+  document
+    .querySelectorAll(".game-card")
+    .forEach(function(item){
+      item.classList.remove("active");
+    });
+
+  card.classList.add("active");
+
+  document
+    .querySelectorAll(".products-group")
+    .forEach(function(group){
+      group.classList.remove("active");
+    });
+
+  document
+    .getElementById(game)
+    .classList.add("active");
+
+  document
+    .getElementById(game)
+    .scrollIntoView({
+      behavior:"smooth",
+      block:"start"
+    });
+}
+
+
+/* =========================
+   ADICIONAR PRODUTO
+========================= */
+
+function addProduct(name,price){
+
+  cart.push({
+    name:name,
+    price:price
+  });
+
+  updateCart();
+
+  scrollToOrder();
+}
+
+
+/* =========================
+   ATUALIZAR CARRINHO
+========================= */
+
+function updateCart(){
+
+  const items =
+    document.getElementById("cartItems");
+
+  const totalElement =
+    document.getElementById("total");
+
+  const count =
+    document.getElementById("cartCount");
+
+  count.textContent = cart.length;
+
+  if(cart.length === 0){
+
+    items.innerHTML =
+      "Nenhum produto selecionado.";
+
+    totalElement.textContent = "0";
+
+    return;
+  }
+
+  let total = 0;
+
+  items.innerHTML = "";
+
+  cart.forEach(function(item,index){
+
+    total += item.price;
+
+    const row =
+      document.createElement("div");
+
+    row.className = "order-row";
+
+    row.innerHTML = `
+
+      <span>
+        ${item.name}
+      </span>
+
+      <span>
+
+        ${item.price.toLocaleString("pt-BR")} Kz
+
+        <button
+          onclick="removeProduct(${index})"
+          style="
+          margin-left:5px;
+          background:#222;
+          color:#fff;
+          border:0;
+          border-radius:5px;
+          padding:4px 7px;
+          cursor:pointer;
+          "
+        >
+          ✕
+        </button>
+
+      </span>
+    `;
+
+    items.appendChild(row);
+
+  });
+
+  totalElement.textContent =
+    total.toLocaleString("pt-BR");
+}
+
+
+/* =========================
+   REMOVER PRODUTO
+========================= */
+
+function removeProduct(index){
+
+  cart.splice(index,1);
+
+  updateCart();
+}
+
+
+/* =========================
+   IR PARA PEDIDO
+========================= */
+
+function scrollToOrder(){
+
+  document
+    .getElementById("orderSection")
+    .scrollIntoView({
+      behavior:"smooth"
+    });
+}
+
+
+/* =========================
+   WHATSAPP
+========================= */
+
+function sendWhatsApp(){
+
+  if(cart.length === 0){
+
+    alert(
+      "❌ Escolha pelo menos um produto."
+    );
+
+    return;
+  }
+
+
+  const id =
+    document
+      .getElementById("playerId")
+      .value
+      .trim();
+
+
+  if(!id){
+
+    alert(
+      "❌ Digite o ID do jogador."
+    );
+
+    return;
+  }
+
+
+  if(!/^[0-9]+$/.test(id)){
+
+    alert(
+      "❌ O ID deve conter apenas números."
+    );
+
+    return;
+  }
+
+
+  const payment =
+    document
+      .getElementById("payment")
+      .value;
+
+
+  if(!payment){
+
+    alert(
+      "❌ Selecione a forma de pagamento."
+    );
+
+    return;
+  }
+
+
+  let total = 0;
+  let products = "";
+
+
+  cart.forEach(function(item){
+
+    total += item.price;
+
+    products +=
+      "• " +
+      item.name +
+      " — " +
+      item.price.toLocaleString("pt-BR") +
+      " Kz\n";
+
+  });
+
+
+  const whatsappNumber =
+    "244952554673";
+
+
+  const message =
+`🟣 CRANE STORE — NOVO PEDIDO
+
+🆔 ID DO JOGADOR:
+${id}
+
+🛍️ PRODUTOS:
+${products}
+
+💰 TOTAL:
+${total.toLocaleString("pt-BR")} Kz
+
+💳 PAGAMENTO:
+${payment}
+
+📸 COMPROVATIVO:
+Será enviado manualmente pelo cliente no WhatsApp.`;
+
+
+  const url =
+    "https://wa.me/" +
+    whatsappNumber +
+    "?text=" +
+    encodeURIComponent(message);
+
+
+  /*
+    Abre o WhatsApp.
+  */
+
+  window.open(url,"_blank");
+
+
+  /*
+    Mostra a mensagem de agradecimento
+    depois de enviar o pedido.
+  */
+
+  setTimeout(function(){
+
+    document
+      .getElementById("successMessage")
+      .style.display = "flex";
+
+  },700);
+
+}
+
+
+/* =========================
+   FECHAR MENSAGEM
+========================= */
+
+function closeSuccess(){
+
+  document
+    .getElementById("successMessage")
+    .style.display = "none";
+
+}
+</script>
+
+</body>
+</html>
