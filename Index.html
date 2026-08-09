@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=414, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<title>ADM Uriel | Crane Store</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  font-family:Arial,Segoe UI,sans-serif;
+}
+
+html,body{
+  width:100%;
+  min-width:414px;
+  background:#000;
+  color:#fff;
+}
+
+body{
+  background:
+    radial-gradient(circle at 15% 10%,rgba(124,58,237,.14),transparent 28%),
+    radial-gradient(circle at 90% 80%,rgba(168,85,247,.10),transparent 30%),
+    #000;
+}
+
+/* CABEÇALHO */
+
+header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(5,5,5,.97);
+  border-bottom:1px solid #8b2cff;
+  padding:12px 14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  font-size:17px;
+  font-weight:900;
+  text-shadow:0 0 12px #8b2cff;
+}
+
+.logo span{
+  color:#a855f7;
+}
+
+.cart{
+  background:#11001d;
+  border:1px solid #8b2cff;
+  color:#fff;
+  padding:9px 12px;
+  border-radius:10px;
+  font-weight:bold;
+}
+
+/* HERO */
+
+.hero{
+  text-align:center;
+  padding:24px 12px 18px;
+}
+
+.hero h1{
+  font-size:27px;
+  margin-bottom:7px;
+}
+
+.hero h1 span{
+  color:#a855f7;
+}
+
+.hero p{
+  color:#999;
+  font-size:13px;
+}
+
+/* CONTAINER */
+
+.container{
+  width:390px;
+  margin:auto;
+  padding-bottom:45px;
+}
+
+.section{
+  margin-top:22px;
+}
+
+.section-head{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin-bottom:12px;
+}
+
+.number{
+  flex:0 0 34px;
+  width:34px;
+  height:34px;
+  border-radius:9px;
+  background:#7c3aed;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:18px;
+  font-weight:900;
+}
+
+.section-head h2{
+  font-size:21px;
+}
+
+.sub{
+  color:#888;
+  font-size:12px;
+  margin:-3px 0 12px 43px;
+}
+
+/* JOGOS */
+
+.games{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+}
+
+.game{
+  background:#080808;
+  border:1px solid #292929;
+  border-radius:13px;
+  padding:7px;
+  cursor:pointer;
+  text-align:center;
+}
+
+.game.active{
+  border-color:#a855f7;
+  box-shadow:0 0 14px rgba(168,85,247,.25);
+}
+
+.game img{
+  width:100%;
+  height:82px;
+  object-fit:cover;
+  border-radius:9px;
+  display:block;
+}
+
+.game h3{
+  font-size:11px;
+  margin-top:7px;
+  line-height:1.2;
+}
+
+.game small{
+  display:block;
+  color:#777;
+  font-size:9px;
+  margin-top:3px;
+}
+
+/* PAINÉIS */
+
+.game-panel{
+  display:none;
+}
+
+.game-panel.active{
+  display:block;
+}
+
+/* PRODUTOS */
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+}
+
+.product{
+  background:#080808;
+  border:1px solid #292929;
+  border-radius:13px;
+  padding:12px;
+  text-align:center;
+}
+
+.product h3{
+  font-size:14px;
+  line-height:1.25;
+  min-height:35px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.price{
+  color:#c084fc;
+  font-weight:bold;
+  margin:8px 0 10px;
+  font-size:14px;
+}
+
+button{
+  border:0;
+  border-radius:9px;
+  padding:10px 8px;
+  background:#7c3aed;
+  color:#fff;
+  font-weight:bold;
+  width:100%;
+  cursor:pointer;
+}
+
+.product img{
+  width:100%;
+  height:108px;
+  object-fit:cover;
+  border-radius:9px;
+  margin-bottom:8px;
+}
+
+.offer img{
+  height:118px;
+}
+
+.offer h3{
+  min-height:34px;
+}
+
+/* PAGAMENTO */
+
+.payment{
+  background:#080808;
+  border:1px solid #292929;
+  border-radius:14px;
+  padding:15px;
+}
+
+.payment-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+  margin-top:12px;
+}
+
+.pay-card{
+  position:relative;
+  min-height:92px;
+  background:#fff;
+  color:#222;
+  border:2px solid #ddd;
+  border-radius:12px;
+  padding:14px 10px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  cursor:pointer;
+  transition:.15s;
+}
+
+.pay-card.active{
+  border-color:#7c3aed;
+  box-shadow:0 0 14px rgba(124,58,237,.35);
+  transform:translateY(-1px);
+}
+
+.pay-icon{
+  font-size:24px;
+  margin-bottom:6px;
+}
+
+.pay-name{
+  font-size:14px;
+  font-weight:800;
+}
+
+.pay-info{
+  font-size:11px;
+  color:#666;
+  margin-top:4px;
+  word-break:break-word;
+}
+
+.promo{
+  position:absolute;
+  right:5px;
+  top:5px;
+  background:#e62d3a;
+  color:#fff;
+  border-radius:4px;
+  padding:2px 5px;
+  font-size:8px;
+  font-weight:bold;
+}
+
+/* FORMULÁRIO */
+
+label{
+  display:block;
+  color:#ddd;
+  font-weight:bold;
+  margin:10px 0 6px;
+  font-size:13px;
+}
+
+input{
+  width:100%;
+  padding:12px;
+  border-radius:9px;
+  border:1px solid #333;
+  background:#050505;
+  color:#fff;
+  outline:none;
+}
+
+.selected-payment{
+  margin-top:12px;
+  padding:12px;
+  border-radius:10px;
+  background:#100019;
+  border:1px solid #7c3aed;
+  color:#ddd;
+  font-size:13px;
+}
+
+.order{
+  margin-top:13px;
+  padding:13px;
+  border-radius:11px;
+  background:#030303;
+  border:1px solid #292929;
+}
+
+.order-row{
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  padding:8px 0;
+  border-bottom:1px solid #202020;
+  font-size:12px;
+}
+
+.order-row button{
+  width:auto;
+  background:#222;
+  padding:4px 7px;
+}
+
+.total{
+  font-size:18px;
+  color:#c084fc;
+  font-weight:bold;
+  margin:13px 0;
+}
+
+.whatsapp{
+  background:#16c45b;
+}
+
+.empty{
+  color:#777;
+  text-align:center;
+  padding:12px;
+  font-size:13px;
+}
+
+.notice{
+  margin-top:12px;
+  color:#aaa;
+  font-size:11px;
+  line-height:1.5;
+}
+
+footer{
+  text-align:center;
+  color:#666;
+  padding:22px;
+  border-top:1px solid #222;
+}
+
+/* MENSAGEM */
+
+.success{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.94);
+  z-index:999;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.success-box{
+  width:100%;
+  max-width:380px;
+  background:#080808;
+  border:1px solid #8b2cff;
+  border-radius:18px;
+  padding:30px;
+  text-align:center;
+}
+
+.success-box h2{
+  color:#c084fc;
+  margin:10px 0;
+}
+
+.success-box p{
+  color:#aaa;
+  line-height:1.5;
+}
+
+.close{
+  margin-top:18px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+  <div class="logo">
+    ◈ <span>CRANE STORE</span>
+  </div>
+
+  <button class="cart" onclick="goOrder()">
+    🛒 Pedido <b id="cartCount">0</b>
+  </button>
+
+</header>
+
+
+<section class="hero">
+
+  <h1>
+    ADM Uriel |
+    <span>Crane Store</span>
+  </h1>
+
+  <p>
+    Aperte no jogo para ver os respetivos preços
+  </p>
+
+</section>
+
+
+<main class="container">
+
+
+<!-- =========================
+     ESCOLHER JOGO
+========================= -->
+
+<section class="section">
+
+  <div class="section-head">
+    <div class="number">🎮</div>
+    <h2>Escolha o jogo</h2>
+  </div>
+
+  <div class="games">
+
+    <div
+      class="game active"
+      onclick="selectGame('ff',this)"
+    >
+
+      <img src="freefire.jpg">
+
+      <h3>FREE FIRE</h3>
+
+      <small>
+        Recargas e ofertas
+      </small>
+
+    </div>
+
+
+    <div
+      class="game"
+      onclick="selectGame('bs',this)"
+    >
+
+      <img src="bloodstrike.jpg">
+
+      <h3>BLOOD STRIKE</h3>
+
+      <small>
+        Ouro e ofertas
+      </small>
+
+    </div>
+
+
+    <div
+      class="game"
+      onclick="selectGame('cod',this)"
+    >
+
+      <img src="codmobile.jpg">
+
+      <h3>CALL OF DUTY MOBILE</h3>
+
+      <small>
+        CP e ofertas
+      </small>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     FREE FIRE
+========================= -->
+
+<div id="ff" class="game-panel active">
+
+
+<!-- RECARGAS -->
+
+<section class="section">
+
+  <div class="section-head">
+
+    <div class="number">1</div>
+
+    <h2>
+      Recargas
+    </h2>
+
+  </div>
+
+  <p class="sub">
+    FREE FIRE — DIAMANTES
+  </p>
+
+
+  <div class="grid">
+
+
+    <div class="product">
+
+      <h3>💎 65 + 13 Dimas</h3>
+
+      <div class="price">
+        1.000 Kz
+      </div>
+
+      <button
+        onclick="addProduct('FF - 65+13 Dimas',1000)"
+      >
+        Comprar
+      </button>
+
+    </div>
+
+
+    <div class="product">
+
+      <h3>💎 100 + 20 Dimas</h3>
+
+      <div class="price">
+        1.400 Kz
+      </div>
+
+      <button
+        onclick="addProduct('FF - 100+20 Dimas',1400)"
+      >
+        Comprar
+      </button>
+
+    </div>
+
+
+    <div class="product">
+
+      <h3>💎 310 + 62 Dimas</h3>
+
+      <div class="price">
+        3.800 Kz
+      </div>
+
+      <button
+        onclick="addProduct('FF - 310+62 Dimas',3800)"
+      >
+        Comprar
+      </button>
+
+    </div>
+
+
+    <div class="product">
+
+      <h3>💎 520 + 104 Dimas</h3>
+
+      <div class="price">
+        5.800 Kz
+      </div>
+
+      <button
+        onclick="addProduct('FF - 520+104 Dimas',5800)"
+      >
+        Comprar
+      </button>
+
+    </div>
+
+
+    <div class="product">
+
+      <h3>💎 1060 + 212 Dimas</h3>
+
+      <div class="price">
+        12.500 Kz
+      </div>
+
+      <button
+        onclick="addProduct('FF - 1060+212 Dimas',12500)"
+      >
+        Comprar
+      </button>
+
+    </div>
+
+
+    <div class="product">
+
+      <h3>💎 2180 + 436 Dimas</h3>
+
+      <div class="price">
+        22.500 Kz
+      </div>
+
+      <button
+        onclick="addProduct('FF - 2180+436 Dimas',22500)"
+      >
+        Comprar
+      </button>
+
+    </div>
+
+
+  </div>
+
+</section>
+
+
+<!-- OFERTAS -->
+
+<section class="section">
+
+  <div class="section-head">
+
+    <div class="number">2</div>
+
+    <h2>
+      Ofertas especiais
+    </h2>
+
+  </div>
+
+  <p class="sub">
+    Pacotes de nível e ofertas do Free Fire
+  </p>
+
+
+  <div class="grid">
+
+
+    <div class="product offer">
+
+      <img src="level_6.jpg">
+
+      <h3>
+        Pacote de Nível — Nível 6
+      </h3>
+
+      <div class="price">
+        1.000 Kz • 120 Dimas
+      </div>
+
+      <button
+        onclick="addProduct('FF - Pacote de Nível 6 (120 Dimas)',1000)"
+      >
+        Comprar
+      </button>
+
+    </div>
+
+
+    <div class="product offer">
+
+      <img src="level_10.jpg">
+
+      <h3>
+        Pacote de Nível — Nível 10
+      </h3>
+
+      <div class="price">
+        1.500 Kz • 200 Dimas
+      </div>
+
+      <button
+        onclick="addProduct('FF - Pacote de Nível 10 (200 Dimas)',1500)"
+      >
+        Comprar
+      </button>
+
+    </div>
+
+
+    <div class="product offer">
+
+      <img src="level_15.jpg">
+
+      <h3>
+        Pacote de Nível — Nível 15
+      </h3>
+
+      <div class="price">
+        1.500 Kz • 200 Dimas
+      </div>
+
+      <button
+        onclick="addProduct('FF - Pacote de Nível 15 (200 Dimas)',1500)"
+      >
+        Comprar
+      </button>
+
+    </div>
+
+
+    <div class="product offer">
+
+      <img src="level_20.jpg">
+
+      <h3>
+        Pacote de Nível — Nível 20
+      </h3>
+
+      <div class="price">
+        1.500 Kz • 200 Dimas
+      </div>
+
+      <button
+        onclick="addProduct('FF - Pacote de Nível 20 (200 Dimas)',1500)"
+      >
+        Comprar
+      </button>
+
+    </div>
+
+
+    <div class="product offer">
+
+      <img src="level_25.jpg">
+
+      <h3>
+        Pacote de Nível — Nível 25
+      </h3>
+
+      <div class="price">
+        1.500 Kz • 200 Dimas
+      </div>
+
+      <button
+        onclick="addProduct('FF - Pacote de Nível 25 (200 Dimas)',1500)"
+      >
+        Comprar
+      </button>
+
+    </div>
+
+
+    <div class="product offer">
+
+      <img src="level_30.jpg">
+
+      <h3>
+        Pacote de Nível — Nível 30
+      </h3>
+
+      <div class="price">
+        2.300 Kz • 350 Dimas
+      </div>
+
+      <button
+        onclick="addProduct('FF - Pacote de Nível 30 (350 Dimas)',2300)"
+      >
+        Comprar
+      </button>
+
+    </div>
+
+
+    <div class="product offer">
+
+      <img src="semanal.jpg">
+
+      <h3>
+        Assinatura Semanal
+      </h3>
+
+      <div class="price">
+        3.000 Kz
+      </div>
+
+      <button
+        onclick="addProduct('FF - Assinatura Semanal',3000)"
+      >
+        Comprar
+      </button>
+
+    </div>
+
+
+    <div class="product offer">
+
+      <img src="mensal.jpg">
+
+      <h3>
+        Assinatura Mensal
+      </h3>
+
+      <div class="price">
+        12.500 Kz
+      </div>
+
+      <button
+        onclick="addProduct('FF - Assinatura Mensal',12500)"
+      >
+        Comprar
+      </button>
+
+    </div>
+
+
+    <div class="product offer">
+
+      <img src="booyah.jpg">
+
+      <h3>
+        Passe Booyah
+      </h3>
+
+      <div class="price">
+        1.700 Kz
+      </div>
+
+      <button
+        onclick="addProduct('FF - Passe Booyah',1700)"
+      >
+        Comprar
+      </button>
+
+    </div>
+
+
+    <div class="product offer">
+
+      <img src="premium.jpg">
+
+      <h3>
+        Passe Booyah Premium Plus
+      </h3>
+
+      <div class="price">
+        8.500 Kz
+      </div>
+
+      <button
+        onclick="addProduct('FF - Passe Booyah Premium Plus',8500)"
+      >
+        Comprar
+      </button>
+
+    </div>
+
+
+  </div>
+
+</section>
+
+</div>
+
+
+<!-- =========================
+     BLOOD STRIKE
+========================= -->
+
+<div id="bs" class="game-panel">
+
+
+<section class="section">
+
+  <div class="section-head">
+
+    <div class="number">1</div>
+
+    <h2>
+      Recargas
+    </h2>
+
+  </div>
+
+  <p class="sub">
+    BLOOD STRIKE — OURO
+  </p>
+
+
+  <div class="grid">
+
+
+    <div class="product">
+
+      <h3>🟡 50 Ouro</h3>
+
+      <div class="price">
+        900 Kz
+      </div>
+
+      <button
+        onclick="addProduct('Blood Strike - 50 Ouro',900)"
+      >
+        Comprar
+      </button>
+
+    </div>
+
+
+    <div class="product">
+
+      <h3>🟡 105 Ouro</h3>
+
+      <div class="price">
+        1.800 Kz
+      </div>
+
+      <button
+        onclick="addProduct('Blood Strike - 105 Ouro',1800)"
+      >
+        Comprar
+      </button>
+
+    </div>
+
+
+    <div class="product">
+
+      <h3>🟡 320 Ouro</h3>
+
+      <div class="price">
+        4.000 Kz
+      </div>
+
+      <button
+        onclick="addProduct('Blood Strike - 320 Ouro',4000)"
+      >
+        Comprar
+      </button>
+
+    </div>
+
+
+    <div class="product">
+
+      <h3>🟡 540 Ouro</h3>
+
+      <div class="price">
+        6.600 Kz
+      </div>
+
+      <button
+        onclick="addProduct('Blood Strike - 540 Ouro',6600)"
+      >
+        Comprar
+      </button>
+
+    </div>
+
+
+    <div class="product">
+
+      <h3>🟡 1100 Ouro</h3>
+
+      <div class="price">
+        12.500 Kz
+      </div>
+
+      <button
+        onclick="addProduct('Blood Strike - 1100 Ouro',12500)"
+      >
+        Comprar
+      </button>
+
+    </div>
+
+
+  </div>
+
+</section>
+
+
+<section class="section">
+
+  <div class="section-head">
+
+    <div class="number">2</div>
+
+    <h2>
+      Ofertas especiais
+    </h2>
+
+  </div>
+
+
+  <div class="grid">
+
+    <div class="product offer">
+
+      <img src="bloodstrike.jpg">
+
+      <h3>
+        Blood Strike × Attack on Titan
+      </h3>
+
+      <div class="price">
+        Consultar
+      </div>
+
+      <button
+        onclick="addProduct('Blood Strike - Oferta Attack on Titan',0)"
+      >
+        Comprar
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+</div>
+
+
+<!-- =========================
+     COD MOBILE
+========================= -->
+
+<div id="cod" class="game-panel">
+
+
+<section class="section">
+
+  <div class="section-head">
+
+    <div class="number">1</div>
+
+    <h2>
+      Recargas
+    </h2>
+
+  </div>
+
+  <p class="sub">
+    CALL OF DUTY MOBILE — CP
+  </p>
+
+
+  <div class="grid">
+
+
+    <div class="product">
+
+      <h3>🪙 30 CP</h3>
+
+      <div class="price">
+        1.000 Kz
+      </div>
+
+      <button
+        onclick="addProduct('COD Mobile - 30 CP',1000)"
+      >
+        Comprar
+      </button>
+
+    </div>
+
+
+    <div class="product">
+
+      <h3>🪙 80 CP</h3>
+
+      <div class="price">
+        1.950 Kz
+      </div>
+
+      <button
+        onclick="addProduct('COD Mobile - 80 CP',1950)"
+      >
+        Comprar
+      </button>
+
+    </div>
+
+
+    <div class="product">
+
+      <h3>🪙 420 CP</h3>
+
+      <div class="price">
+        8.000 Kz
+      </div>
+
+      <button
+        onclick="addProduct('COD Mobile - 420 CP',8000)"
+      >
+        Comprar
+      </button>
+
+    </div>
+
+
+    <div class="product">
+
+      <h3>🪙 880 CP</h3>
+
+      <div class="price">
+        15.500 Kz
+      </div>
+
+      <button
+        onclick="addProduct('COD Mobile - 880 CP',15500)"
+      >
+        Comprar
+      </button>
+
+    </div>
+
+
+    <div class="product">
+
+      <h3>🪙 2.400 CP</h3>
+
+      <div class="price">
+        33.850 Kz
+      </div>
+
+      <button
+        onclick="addProduct('COD Mobile - 2400 CP',33850)"
+      >
+        Comprar
+      </button>
+
+    </div>
+
+
+  </div>
+
+</section>
+
+
+<section class="section">
+
+  <div class="section-head">
+
+    <div class="number">2</div>
+
+    <h2>
+      Ofertas especiais
+    </h2>
+
+  </div>
+
+
+  <div class="grid">
+
+    <div class="product offer">
+
+      <img src="codmobile.jpg">
+
+      <h3>
+        CALL OF DUTY MOBILE
+      </h3>
+
+      <div class="price">
+        Battle Pass — Consultar
+      </div>
+
+      <button
+        onclick="addProduct('COD Mobile - Battle Pass',0)"
+      >
+        Comprar
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+</div>
+
+
+<!-- =========================
+     PAGAMENTO
+========================= -->
+
+<section class="section" id="orderSection">
+
+  <div class="section-head">
+
+    <div class="number">3</div>
+
+    <h2>
+      Formas de pagamento
+    </h2>
+
+  </div>
+
+
+  <div class="payment">
+
+    <div class="payment-grid">
+
+
+      <div
+        class="pay-card"
+        onclick="choosePayment('PayPay — 957706623',this)"
+      >
+
+        <span class="promo">
+          PROMO
+        </span>
+
+        <div class="pay-icon">
+          💜
+        </div>
+
+        <div class="pay-name">
+          PayPay
+        </div>
+
+        <div class="pay-info">
+          957706623
+        </div>
+
+      </div>
+
+
+      <div
+        class="pay-card"
+        onclick="choosePayment('Unitel Money — 927921971',this)"
+      >
+
+        <span class="promo">
+          PROMO
+        </span>
+
+        <div class="pay-icon">
+          📱
+        </div>
+
+        <div class="pay-name">
+          Unitel Money
+        </div>
+
+        <div class="pay-info">
+          927921971
+        </div>
+
+      </div>
+
+
+      <div
+        class="pay-card"
+        onclick="choosePayment('Voucher Elephant',this)"
+      >
+
+        <span class="promo">
+          PROMO
+        </span>
+
+        <div class="pay-icon">
+          🎟️
+        </div>
+
+        <div class="pay-name">
+          Voucher Elephant
+        </div>
+
+        <div class="pay-info">
+          Voucher
+        </div>
+
+      </div>
+
+
+      <div
+        class="pay-card"
+        onclick="choosePayment('Código Kwik — AO06042000000000072666917',this)"
+      >
+
+        <span class="promo">
+          PROMO
+        </span>
+
+        <div class="pay-icon">
+          ⚡
+        </div>
+
+        <div class="pay-name">
+          Código Kwik
+        </div>
+
+        <div class="pay-info">
+          AO06042000000000072666917
+        </div>
+
+      </div>
+
+
+      <div
+        class="pay-card"
+        onclick="choosePayment('Express — somente no PV',this)"
+      >
+
+        <span class="promo">
+          PROMO
+        </span>
+
+        <div class="pay-icon">
+          💬
+        </div>
+
+        <div class="pay-name">
+          Express
+        </div>
+
+        <div class="pay-info">
+          Só no PV
+        </div>
+
+      </div>
+
+
+    </div>
+
+
+    <label>
+      🆔 ID do jogador
+    </label>
+
+    <input
+      id="playerId"
+      type="text"
+      inputmode="numeric"
+      placeholder="Digite o ID do jogador"
+    >
+
+
+    <div
+      class="selected-payment"
+      id="selectedPayment"
+    >
+      💳 Selecione uma forma de pagamento acima.
+    </div>
+
+
+    <div class="order">
+
+      <h3>
+        🛒 Resumo do pedido
+      </h3>
+
+      <div
+        id="cartItems"
+        class="empty"
+      >
+        Nenhum produto selecionado.
+      </div>
+
+
+      <div class="total">
+
+        Total:
+
+        <span id="total">
+          0
+        </span>
+
+        Kz
+
+      </div>
+
+
+      <button
+        class="whatsapp"
+        onclick="sendWhatsApp()"
+      >
+
+        🟢 ENVIAR PEDIDO PELO WHATSAPP
+
+      </button>
+
+
+      <div class="notice">
+
+        Depois de enviar o pedido,
+        mande o comprovativo diretamente
+        na conversa do WhatsApp.
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+</main>
+
+
+<footer>
+
+  © 2026 Crane Store — ADM Uriel
+
+</footer>
+
+
+<div
+  class="success"
+  id="successMessage"
+>
+
+  <div class="success-box">
+
+    <div style="font-size:50px">
+      💜
+    </div>
+
+    <h2>
+      Pedido enviado!
+    </h2>
+
+    <p>
+      Agradecemos pela sua compra.
+      <br>
+      Volte sempre! 🙏🏿
+    </p>
+
+   
